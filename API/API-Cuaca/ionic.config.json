@@ -1,0 +1,7 @@
+{
+  "name": "API-Cuaca",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
