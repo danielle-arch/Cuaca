@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: API/API-Cuaca
 
     steps:
       - name: Checkout source code
@@ -27,6 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Pastikan Capacitor Android terpasang
+        run: |
+          if [ ! -d "node_modules/@capacitor/android" ]; then
+            CAP_VER=$(node -p "try{require('./node_modules/@capacitor/core/package.json').version}catch(e){'latest'}")
+            npm install "@capacitor/android@$CAP_VER"
+          fi
+
       - name: Build web app
         run: npm run build
 
@@ -36,13 +46,13 @@ jobs:
           npx cap sync android
 
       - name: Build Debug APK
-        working-directory: android
         run: |
+          cd android
           chmod +x ./gradlew
           ./gradlew assembleDebug
 
       - name: Upload file APK
         uses: actions/upload-artifact@v7
         with:
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: API/API-Cuaca/android/app/build/outputs/apk/debug/app-debug.apk
           archive: false
